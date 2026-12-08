@@ -1,0 +1,177 @@
+{
+  "metadata": {
+    "created_at": "2026-07-09T19:27:17.567172+00:00",
+    "dataset": "D:\\Benghy\\Proyectos\\Sistema_PLN_Opiniones_Universitarias\\data\\processed\\edurabsa_sentimiento_categoria.csv",
+    "base_model": "bert-base-multilingual-cased",
+    "model_source": "D:\\Benghy\\Proyectos\\Sistema_PLN_Opiniones_Universitarias\\modelo_mbert_sentimiento_categoria",
+    "split_file": null,
+    "seed": 42,
+    "test_size": 0.2,
+    "max_length": 128,
+    "epochs": 2,
+    "batch_size": 8,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "eval_only": true,
+    "device": "cpu",
+    "dataset_summary": {
+      "total": 5007,
+      "sentiment": {
+        "NEGATIVO": 1602,
+        "POSITIVO": 3405
+      },
+      "category": {
+        "DOCENCIA": 2662,
+        "CURSO": 1919,
+        "UNIVERSIDAD": 426
+      },
+      "cross": {
+        "DOCENCIA_NEGATIVO": 790,
+        "CURSO_POSITIVO": 1141,
+        "UNIVERSIDAD_POSITIVO": 392,
+        "DOCENCIA_POSITIVO": 1872,
+        "CURSO_NEGATIVO": 778,
+        "UNIVERSIDAD_NEGATIVO": 34
+      }
+    },
+    "train_summary": {
+      "total": 4005,
+      "sentiment": {
+        "NEGATIVO": 1281,
+        "POSITIVO": 2724
+      },
+      "category": {
+        "DOCENCIA": 2129,
+        "UNIVERSIDAD": 341,
+        "CURSO": 1535
+      },
+      "cross": {
+        "DOCENCIA_NEGATIVO": 632,
+        "UNIVERSIDAD_POSITIVO": 314,
+        "DOCENCIA_POSITIVO": 1497,
+        "CURSO_POSITIVO": 913,
+        "CURSO_NEGATIVO": 622,
+        "UNIVERSIDAD_NEGATIVO": 27
+      }
+    },
+    "test_summary": {
+      "total": 1002,
+      "sentiment": {
+        "POSITIVO": 681,
+        "NEGATIVO": 321
+      },
+      "category": {
+        "CURSO": 384,
+        "DOCENCIA": 533,
+        "UNIVERSIDAD": 85
+      },
+      "cross": {
+        "CURSO_POSITIVO": 228,
+        "DOCENCIA_NEGATIVO": 158,
+        "DOCENCIA_POSITIVO": 375,
+        "CURSO_NEGATIVO": 156,
+        "UNIVERSIDAD_POSITIVO": 78,
+        "UNIVERSIDAD_NEGATIVO": 7
+      }
+    }
+  },
+  "sentiment": {
+    "accuracy": 0.971058,
+    "precision": 0.98368,
+    "recall": 0.973568,
+    "f1_score": 0.978598,
+    "classification_report": {
+      "NEGATIVO": {
+        "precision": 0.945122,
+        "recall": 0.965732,
+        "f1_score": 0.955316,
+        "support": 321
+      },
+      "POSITIVO": {
+        "precision": 0.98368,
+        "recall": 0.973568,
+        "f1_score": 0.978598,
+        "support": 681
+      },
+      "accuracy": 0.971058,
+      "macro_avg": {
+        "precision": 0.964401,
+        "recall": 0.96965,
+        "f1_score": 0.966957,
+        "support": 1002
+      },
+      "weighted_avg": {
+        "precision": 0.971327,
+        "recall": 0.971058,
+        "f1_score": 0.971139,
+        "support": 1002
+      }
+    },
+    "confusion_matrix": [
+      [
+        310,
+        11
+      ],
+      [
+        18,
+        663
+      ]
+    ]
+  },
+  "category": {
+    "accuracy": 0.982036,
+    "precision": 0.987044,
+    "recall": 0.982777,
+    "f1_score": 0.984883,
+    "classification_report": {
+      "CURSO": {
+        "precision": 0.981579,
+        "recall": 0.971354,
+        "f1_score": 0.97644,
+        "support": 384
+      },
+      "DOCENCIA": {
+        "precision": 0.979554,
+        "recall": 0.988743,
+        "f1_score": 0.984127,
+        "support": 533
+      },
+      "UNIVERSIDAD": {
+        "precision": 1.0,
+        "recall": 0.988235,
+        "f1_score": 0.994083,
+        "support": 85
+      },
+      "accuracy": 0.982036,
+      "macro_avg": {
+        "precision": 0.987044,
+        "recall": 0.982777,
+        "f1_score": 0.984883,
+        "support": 1002
+      },
+      "weighted_avg": {
+        "precision": 0.982064,
+        "recall": 0.982036,
+        "f1_score": 0.982026,
+        "support": 1002
+      }
+    },
+    "confusion_matrix": [
+      [
+        373,
+        11,
+        0
+      ],
+      [
+        6,
+        527,
+        0
+      ],
+      [
+        1,
+        0,
+        84
+      ]
+    ]
+  }
+}

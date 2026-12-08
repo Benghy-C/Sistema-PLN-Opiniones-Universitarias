@@ -1,0 +1,16 @@
+# Entornos y caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.agents/
+tmp/
+
+# Pesos del modelo (≈700 MB, superan el límite de GitHub)
+modelo_mbert_sentimiento_categoria/model.safetensors
+*.safetensors
+*.bin
+*.pt
+
+# Dataset original EduRABSA: se descarga desde su fuente (ver README)
+data/EduRABSA_Dataset/

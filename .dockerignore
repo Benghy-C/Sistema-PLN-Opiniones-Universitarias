@@ -1,0 +1,7 @@
+.git
+.agents
+.venv
+__pycache__
+*.pyc
+tmp
+*.zip

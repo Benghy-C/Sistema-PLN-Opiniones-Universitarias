@@ -1,0 +1,11 @@
+{
+    "sentiment_id_to_label": {
+        "0": "NEGATIVO",
+        "1": "POSITIVO"
+    },
+    "category_id_to_label": {
+        "0": "CURSO",
+        "1": "DOCENCIA",
+        "2": "UNIVERSIDAD"
+    }
+}

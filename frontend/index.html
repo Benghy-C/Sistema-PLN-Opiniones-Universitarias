@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Análisis de Opiniones Universitarias</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Sistema mBERT multitarea</p>
+          <h1 id="page-title">Sistema de Procesamiento de Lenguaje Natural basado en las opiniones de las universidades</h1>
+          <p class="subtitle">
+            Clasificación automática del sentimiento y la categoría de opiniones universitarias.
+          </p>
+        </div>
+        <dl class="summary">
+          <div>
+            <dt>Modelo</dt>
+            <dd>mBERT</dd>
+          </div>
+          <div>
+            <dt>Sentimiento</dt>
+            <dd>Positivo / Negativo</dd>
+          </div>
+          <div>
+            <dt>Categoría</dt>
+            <dd>Curso / Docencia / Universidad</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="workspace">
+        <form class="input-panel" id="analysisForm">
+          <div class="section-title">
+            <div>
+              <p class="kicker">Entrada del usuario</p>
+              <h2>Opinión a analizar</h2>
+            </div>
+            <span id="charCount" class="counter">0 caracteres</span>
+          </div>
+
+          <label for="opinion">Texto de la opinión</label>
+          <textarea
+            id="opinion"
+            rows="8"
+            placeholder="Escribe una opinión universitaria..."
+          ></textarea>
+          <p class="input-note">
+            El modelo analiza hasta 128 tokens y clasifica solo sentimiento positivo/negativo
+            y categoría curso/docencia/universidad.
+          </p>
+
+          <div class="actions">
+            <button id="analyzeButton" class="primary-button" type="submit">Analizar opinión</button>
+            <button id="clearButton" class="secondary-button" type="button">Limpiar</button>
+          </div>
+        </form>
+
+        <aside class="result-panel" aria-live="polite">
+          <div class="section-title">
+            <div>
+              <p class="kicker">Resultado del modelo</p>
+              <h2>Predicción</h2>
+            </div>
+            <span id="statusBadge" class="status-badge">En espera</span>
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            <p>Ingresa una opinión y presiona analizar para ver la clasificación.</p>
+          </div>
+
+          <div id="resultContent" class="result-content hidden">
+            <p id="warningMessage" class="warning-message hidden"></p>
+
+            <div class="prediction-grid">
+              <article id="sentimentCard" class="prediction-card sentiment-card">
+                <div id="sentimentVisual" class="sentiment-visual" aria-hidden="true">
+                  <span id="sentimentEmoji">-</span>
+                </div>
+                <div class="prediction-copy">
+                  <span>Sentimiento</span>
+                  <strong id="sentimentLabel">-</strong>
+                  <small id="sentimentConfidence">-</small>
+                </div>
+              </article>
+              <article class="prediction-card">
+                <span>Categoría</span>
+                <strong id="categoryLabel">-</strong>
+                <small id="categoryConfidence">-</small>
+              </article>
+            </div>
+
+            <div class="probability-block">
+              <h3>Probabilidades de sentimiento</h3>
+              <div id="sentimentBars"></div>
+            </div>
+
+            <div class="probability-block">
+              <h3>Probabilidades de categoría</h3>
+              <div id="categoryBars"></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
